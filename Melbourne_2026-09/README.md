@@ -16,6 +16,8 @@ Unlike the UK auction reviews in this repo, this isn't an auction catalogue: the
 
 Open the file directly in any browser — it needs no internet connection once saved. A live, shareable copy is also published at **https://claude.ai/artifact/6L5ajUhcoJQYbr4cgRbbBJ**.
 
+**Related:** a question during this project's refresh spun off a separate comparison of *whole apartment blocks* (freehold, buy-the-building) for sale in Melbourne and Sydney — a different asset class from the individual strata units here. See [../UnitBlocks_2026-09/README.md](../UnitBlocks_2026-09/README.md).
+
 ## Scope and grouping
 
 Suburbs were chosen to cover the three main eras of older Melbourne housing stock:
