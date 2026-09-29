@@ -19,7 +19,7 @@ Prompted by a question during the Melbourne suburb-comparison refresh about whet
 ## Scope & method
 
 - Searched realestate.com.au's **Block of Units** filter state-wide: **100 results in VIC, 188 in NSW** (29 September 2026).
-- Filtered down to suburbs matching this repo's Melbourne older-stock project — its existing 13 suburbs, plus 9 more (Elsternwick, Windsor, Prahran, Malvern East, Camberwell, Moonee Ponds, Collingwood, North Melbourne, Richmond) identified for that project but **not yet added to `Melbourne_2026-09/` itself** (that suburb-expansion and the listing-refresh check are a separate, still-pending task) — and **equivalent-character Sydney suburbs** chosen to mirror the same three eras:
+- Filtered down to suburbs matching this repo's Melbourne older-stock project — its 13 original suburbs, plus 9 more (Elsternwick, Windsor, Prahran, Malvern East, Camberwell, Moonee Ponds, Collingwood, North Melbourne, Richmond) identified for that project at the time of this research and **since added to `Melbourne_2026-09/`** in a 29 September 2026 expansion — and **equivalent-character Sydney suburbs** chosen to mirror the same three eras:
   - **Interwar/Art Deco**: Bondi, North Bondi, Bronte, Coogee, Bellevue Hill, Waverley, Rose Bay, Double Bay
   - **Postwar/Mid-Century walk-up**: Randwick, Kensington, Dee Why, North Manly, Neutral Bay, McMahons Point, Mascot
   - **Victorian/Edwardian terrace**: Paddington, Marrickville, Petersham, Burwood, Hurlstone Park

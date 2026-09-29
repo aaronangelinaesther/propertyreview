@@ -40,7 +40,7 @@ A much smaller, single-day sale (52 lots total, only 20 in scope) than the two i
 
 | Location | Scope | Page |
 |---|---|---|
-| **Melbourne, Australia** — September 2026 | 58 older-build units and Victorian terraces for sale across 13 suburbs (interwar/Art Deco, postwar six-pack, Victorian terrace), compared on price, transport, schools, shops, estimated yield and area safety | [Melbourne_2026-09/README.md](Melbourne_2026-09/README.md) |
+| **Melbourne, Australia** — September 2026 | 104 older-build units and Victorian terraces for sale across 22 suburbs (interwar/Art Deco, postwar six-pack, Victorian terrace), compared on price, transport, schools, shops, estimated yield and area safety | [Melbourne_2026-09/README.md](Melbourne_2026-09/README.md) |
 | **Hong Kong** — September 2026 | 1,418 resale apartment listings, HK$5M–16M, ≥900 sq ft saleable, scraped from 28Hse across all districts | [HongKong_2026-09/README.md](HongKong_2026-09/README.md) |
 | **Melbourne & Sydney unit blocks** — September 2026 | 37 whole-apartment-block (freehold, buy-the-building) listings, cost-per-unit and estimated/confirmed yield, filterable by city, era and price availability | [UnitBlocks_2026-09/README.md](UnitBlocks_2026-09/README.md) |
 
