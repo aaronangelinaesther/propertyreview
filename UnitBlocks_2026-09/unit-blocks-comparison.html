@@ -1,0 +1,337 @@
+﻿<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Unit Block Investments</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,600&family=IBM+Plex+Sans:wght@400;500;600;700&display=swap">
+<style>
+  :root{
+    --bg:#f3f4f1;
+    --surface:#ffffff;
+    --surface-2:#ebede8;
+    --ink:#171b1a;
+    --muted:#5b655f;
+    --line:#dcdfd8;
+    --accent:#1c6b4f;
+    --accent-2:#a8562c;
+    --gold:#96721f;
+    --row-hover:#f5f2ea;
+    --shadow: 0 1px 2px rgba(23,27,26,.06), 0 8px 24px -12px rgba(23,27,26,.18);
+  }
+  @media (prefers-color-scheme: dark){
+    :root:not([data-theme="light"]){
+      --bg:#121613;
+      --surface:#181d19;
+      --surface-2:#1f2521;
+      --ink:#eef1ee;
+      --muted:#9aa69f;
+      --line:#2b332d;
+      --accent:#4bc491;
+      --accent-2:#e08a52;
+      --gold:#e0b955;
+      --row-hover:#1e2620;
+      --shadow: 0 1px 2px rgba(0,0,0,.4), 0 8px 24px -12px rgba(0,0,0,.6);
+    }
+  }
+  :root[data-theme="dark"]{
+    --bg:#121613; --surface:#181d19; --surface-2:#1f2521; --ink:#eef1ee; --muted:#9aa69f;
+    --line:#2b332d; --accent:#4bc491; --accent-2:#e08a52; --gold:#e0b955; --row-hover:#1e2620;
+    --shadow: 0 1px 2px rgba(0,0,0,.4), 0 8px 24px -12px rgba(0,0,0,.6);
+  }
+  *{box-sizing:border-box;}
+  html,body{margin:0;padding:0;}
+  body{background:var(--bg); color:var(--ink); font-family:"IBM Plex Sans", ui-sans-serif, system-ui, sans-serif; font-size:14px; line-height:1.45;}
+  .wrap{max-width:1320px;margin:0 auto;padding:28px 24px 60px;}
+  header.top{display:flex; flex-wrap:wrap; align-items:baseline; justify-content:space-between; gap:16px; margin-bottom:20px;}
+  h1{font-family:"Fraunces", Georgia, serif; font-weight:600; font-size:clamp(26px, 3.6vw, 36px); margin:0 0 4px 0; letter-spacing:-0.01em; text-wrap:balance;}
+  .subtitle{color:var(--muted); font-size:13.5px; max-width:66ch;}
+  .updated{color:var(--muted); font-size:12px; margin-top:4px;}
+  .stat-pill{display:inline-flex; align-items:baseline; gap:6px; background:var(--surface); border:1px solid var(--line); border-radius:999px; padding:6px 14px; font-size:12.5px; color:var(--muted); box-shadow:var(--shadow);}
+  .stat-pill b{color:var(--ink); font-variant-numeric:tabular-nums; font-size:14px;}
+
+  .panel{background:var(--surface); border:1px solid var(--line); border-radius:14px; box-shadow:var(--shadow); padding:16px 20px; margin-bottom:16px; position:sticky; top:12px; z-index:5;}
+  .filter-grid{display:grid; grid-template-columns: 0.9fr 1fr 1fr 0.9fr auto; gap:14px; align-items:end;}
+  @media (max-width:1000px){ .filter-grid{grid-template-columns:1fr 1fr;} }
+  .field label{display:block; font-size:11px; text-transform:uppercase; letter-spacing:.06em; color:var(--muted); margin-bottom:6px; font-weight:600;}
+  select, input[type="text"]{width:100%; background:var(--surface-2); border:1px solid var(--line); border-radius:8px; padding:8px 10px; color:var(--ink); font-family:inherit; font-size:13.5px;}
+  input:focus, select:focus{outline:2px solid var(--accent); outline-offset:1px;}
+  button#resetBtn{background:var(--surface-2); color:var(--ink); border:1px solid var(--line); border-radius:8px; padding:9px 14px; font-size:13px; font-weight:600; cursor:pointer; white-space:nowrap;}
+  button#resetBtn:hover{border-color:var(--accent); color:var(--accent);}
+  label.checkfield{display:flex; align-items:center; gap:6px; font-size:12.5px; color:var(--muted); margin-top:6px;}
+
+  .result-bar{display:flex; align-items:center; justify-content:space-between; gap:12px; margin:4px 2px 10px; flex-wrap:wrap;}
+  .result-count{font-size:13px; color:var(--muted);}
+  .result-count b{color:var(--ink); font-variant-numeric:tabular-nums;}
+
+  .table-shell{background:var(--surface); border:1px solid var(--line); border-radius:14px; box-shadow:var(--shadow); overflow:hidden;}
+  .table-scroll{max-height:66vh; overflow:auto;}
+  table{border-collapse:collapse; width:100%; min-width:1180px;}
+  thead th{position:sticky; top:0; z-index:2; background:var(--surface-2); text-align:left; font-size:10.5px; text-transform:uppercase; letter-spacing:.05em; color:var(--muted); padding:9px 11px; border-bottom:1px solid var(--line); white-space:nowrap; cursor:pointer; user-select:none;}
+  thead th:hover{color:var(--accent);}
+  thead th.num, td.num{text-align:right; font-variant-numeric:tabular-nums;}
+  tbody td{padding:9px 11px; border-bottom:1px solid var(--line); vertical-align:top;}
+  tbody tr:hover{background:var(--row-hover);}
+  .city-badge{display:inline-block; font-size:10px; font-weight:700; letter-spacing:.03em; text-transform:uppercase; border-radius:5px; padding:1px 6px; margin-bottom:3px;}
+  .city-melbourne{color:var(--accent); background:color-mix(in srgb, var(--accent) 14%, transparent);}
+  .city-sydney{color:var(--accent-2); background:color-mix(in srgb, var(--accent-2) 14%, transparent);}
+  .addr{font-weight:600;}
+  .typetag{color:var(--muted); font-size:11.5px;}
+  .price{color:var(--gold); font-weight:700;}
+  .poa{color:var(--muted); font-style:italic;}
+  .confirmed{color:var(--accent); font-weight:600;}
+  .confirmed::after{content:" ✓"; font-size:10px;}
+  .notes{color:var(--muted); font-size:11.5px; max-width:230px; display:block;}
+  a.viewlink{color:var(--accent-2); text-decoration:none; font-weight:600; font-size:12.5px; white-space:nowrap;}
+  a.viewlink:hover{text-decoration:underline;}
+  .empty-row td{text-align:center; color:var(--muted); padding:40px 12px;}
+
+  footer{margin-top:22px; padding-top:16px; border-top:1px solid var(--line); color:var(--muted); font-size:12px; max-width:86ch;}
+  footer a{color:var(--accent-2);}
+  footer h2{font-size:13px; color:var(--ink); margin:14px 0 4px;}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <header class="top">
+    <div>
+      <h1>Unit Block Investments</h1>
+      <div class="subtitle">Whole apartment blocks (freehold, buy-the-building) currently for sale in Melbourne &amp; Sydney &mdash; a different asset class from the individual strata units in this repo's main suburb comparisons.</div>
+      <div class="updated">Data pulled 29 September 2026 from realestate.com.au's "Block of Units" listing category.</div>
+    </div>
+    <div class="stat-pill">listings found <b id="statCount">0</b> &nbsp;&middot;&nbsp; with a public price <b id="statPriced">0</b></div>
+  </header>
+
+  <div class="panel">
+    <div class="filter-grid">
+      <div class="field">
+        <label for="citySelect">City</label>
+        <select id="citySelect"></select>
+      </div>
+      <div class="field">
+        <label for="typeSelect">Era / type</label>
+        <select id="typeSelect"></select>
+      </div>
+      <div class="field">
+        <label for="suburbSearch">Suburb / address search</label>
+        <input type="text" id="suburbSearch" placeholder="e.g. Bondi, Prahran&hellip;">
+      </div>
+      <div class="field">
+        <label for="sortSelect">Sort by</label>
+        <select id="sortSelect">
+          <option value="yield-desc">Est. yield: high to low</option>
+          <option value="cost-asc">Cost per unit: low to high</option>
+          <option value="cost-desc">Cost per unit: high to low</option>
+          <option value="price-asc">Total price: low to high</option>
+          <option value="price-desc">Total price: high to low</option>
+          <option value="units-desc">Unit count: most to fewest</option>
+        </select>
+      </div>
+      <button id="resetBtn" type="button">Reset filters</button>
+    </div>
+    <label class="checkfield"><input type="checkbox" id="pricedOnly"> Only show listings with a public price (hide POA/EOI)</label>
+  </div>
+
+  <div class="result-bar">
+    <div class="result-count">Showing <b id="countNow">0</b> of <b id="countTotal">0</b> listings</div>
+  </div>
+
+  <div class="table-shell">
+    <div class="table-scroll">
+      <table>
+        <thead>
+          <tr>
+            <th data-sort="suburb-asc">Suburb / address</th>
+            <th>Type</th>
+            <th class="num" data-sort="price-asc">Total price</th>
+            <th class="num" data-sort="units-desc">Units</th>
+            <th class="num" data-sort="cost-asc">Cost / unit</th>
+            <th class="num" data-sort="rent-desc">Est. rent / unit (wk)</th>
+            <th class="num" data-sort="yield-desc">Est. gross yield</th>
+            <th>Notes</th>
+            <th></th>
+          </tr>
+        </thead>
+        <tbody id="tbody"></tbody>
+      </table>
+    </div>
+  </div>
+
+  <footer>
+    <h2>What "cost per unit" and "est. rent" mean here</h2>
+    <p><strong>Cost per unit</strong> = total asking price &divide; number of self-contained units, using the exact unit count stated in the listing's own description (verified individually for every priced listing below &mdash; the number shown on realestate.com.au's search-card is total bedrooms across the whole block, <em>not</em> unit count, so every "units" figure here comes from opening the actual listing). <strong>Est. rent/unit</strong> and <strong>est. gross yield</strong> are <span class="confirmed">confirmed</span> where the listing itself states current or potential rental income &mdash; otherwise they're a rough estimate from general market knowledge for that suburb/unit type, clearly unconfirmed. Listings marked <span class="poa">POA</span> had no public price at the time of research (common for larger blocks sold by Expressions of Interest or auction with no disclosed reserve) &mdash; these are listed for completeness but excluded from yield/cost-per-unit maths.</p>
+    <h2>Scope</h2>
+    <p>Searched realestate.com.au's "Block of Units" property-type filter across all of VIC (100 results) and NSW (188 results), then filtered to suburbs matching this repo's Melbourne older-stock project (its original 13 suburbs plus 9 more added in this pass) and equivalent-character Sydney suburbs (interwar/Art Deco eastern suburbs, postwar walk-up northern-beaches/inner suburbs, Victorian/Edwardian-terrace inner-west). Regional and outer-suburban results (the large majority of both state-wide lists) are excluded as out of scope. A few results were themselves excluded as mistagged (a single apartment listed under "Block of Units" in Caulfield) or are flagged inline as non-target (two brand-new 2022/2017-built blocks that happened to match the suburb filter).</p>
+    <h2>Limitations</h2>
+    <p>This is a much smaller, more manual pass than the main Melbourne comparison &mdash; 37 listings found, 18 with a usable public price. Rent figures are desk estimates unless marked confirmed; real due diligence on any of these needs the actual rent roll, not a per-suburb guess. Several large Sydney blocks (Bellevue Hill, Rose Bay, Double Bay, Paddington, Petersham and others) are sold by Expressions of Interest with genuinely no public guide &mdash; contact the agent directly for pricing. Desk-based screening only, not a valuation or advice.</p>
+  </footer>
+
+</div>
+
+<script>
+// Fields: city, suburb, addr, link, priceLabel, priceMid (or null=POA), units (or null), unitBasis,
+// rentAnnual (or null), rentBasis ("confirmed"|"estimated"|null), type, notes
+const ROWS = [
+{"city":"Melbourne","suburb":"St Kilda","addr":"1-4/63 Barkly Street","link":"https://www.realestate.com.au/property-unitblock-vic-st+kilda-152158064","priceLabel":"$2.5M–$2.75M","priceMid":2625000,"units":4,"rentAnnual":104520,"rentBasis":"estimated","type":"Interwar/Art Deco","notes":"Mixed 1/2/3-bed units in one Art Deco block, one title"},
+{"city":"Melbourne","suburb":"St Kilda","addr":"96 Grey Street","link":"https://www.realestate.com.au/property-unitblock-vic-st+kilda-144881080","priceLabel":"$2.9M–$3.19M","priceMid":3045000,"units":4,"rentAnnual":304500,"rentBasis":"confirmed","type":"Mixed/non-standard","notes":"4 individually-titled dwellings (apartments + 7-bed house + boarding house); listing states 10% gross yield directly"},
+{"city":"Melbourne","suburb":"Elwood","addr":"1-4/47 Broadway","link":"https://www.realestate.com.au/property-unitblock-vic-elwood-150600884","priceLabel":"$4.3M–$4.5M","priceMid":4400000,"units":4,"rentAnnual":135200,"rentBasis":"estimated","type":"Interwar/Art Deco","notes":""},
+{"city":"Melbourne","suburb":"Elwood","addr":"1-10/5 Byrne Avenue","link":"https://www.realestate.com.au/property-unitblock-vic-elwood-150384196","priceLabel":"POA","priceMid":null,"units":10,"rentAnnual":null,"rentBasis":null,"type":"Interwar/Art Deco","notes":"No public price"},
+{"city":"Melbourne","suburb":"Balaclava","addr":"3 & 3A Albion Street","link":"https://www.realestate.com.au/property-unitblock-vic-balaclava-151851180","priceLabel":"EOI, ~$4.5M–$4.95M guide","priceMid":null,"units":null,"rentAnnual":null,"rentBasis":null,"type":"Mixed/non-standard","notes":"Rooming-house-style config across 3 levels (42 beds, self-contained + communal) — not simple self-contained units"},
+{"city":"Melbourne","suburb":"Balaclava","addr":"338 Carlisle Street","link":"https://www.realestate.com.au/property-unitblock-vic-balaclava-151088812","priceLabel":"$2.35M–$2.585M","priceMid":2467500,"units":3,"rentAnnual":85800,"rentBasis":"estimated","type":"Interwar/Art Deco","notes":"3 grand \"mansion apartments\", Tudor-loft building, redevelopment potential"},
+{"city":"Melbourne","suburb":"Preston","addr":"1-12/20 Cooper Street","link":"https://www.realestate.com.au/property-unitblock-vic-preston-151025360","priceLabel":"$4.4M–$4.6M","priceMid":4500000,"units":12,"rentAnnual":262080,"rentBasis":"estimated","type":"Postwar/Mid-Century","notes":""},
+{"city":"Melbourne","suburb":"Essendon","addr":"62 Mcpherson Street","link":"https://www.realestate.com.au/property-unitblock-vic-essendon-151378656","priceLabel":"$2.9M–$3.1M","priceMid":3000000,"units":5,"rentAnnual":135000,"rentBasis":"confirmed","type":"Postwar/Mid-Century","notes":"5x 2-bed units on separate titles; listing states current rent directly"},
+{"city":"Melbourne","suburb":"Richmond","addr":"1-8/267-269 Lennox Street","link":"https://www.realestate.com.au/property-unitblock-vic-richmond-140252751","priceLabel":"$3.5M indicative","priceMid":3500000,"units":8,"rentAnnual":199680,"rentBasis":"estimated","type":"Victorian terrace era","notes":""},
+{"city":"Melbourne","suburb":"Prahran","addr":"160-162 Punt Road","link":"https://www.realestate.com.au/property-unitblock-vic-prahran-151556208","priceLabel":"$2M–$2.2M","priceMid":2100000,"units":4,"rentAnnual":104000,"rentBasis":"estimated","type":"Victorian terrace era","notes":"4x 2-bed units, currently occupied, needs extensive renovation"},
+{"city":"Melbourne","suburb":"Malvern East","addr":"618 Warrigal Road","link":"https://www.realestate.com.au/property-unitblock-vic-malvern+east-147219692","priceLabel":"$9.99M","priceMid":9990000,"units":13,"rentAnnual":324480,"rentBasis":"estimated","type":"Newer build (non-target)","notes":"Built 2022 — not older stock. 13 apartments + 1 shop under one title"},
+{"city":"Melbourne","suburb":"Kew","addr":"4 Yarra Street","link":"https://www.realestate.com.au/property-unitblock-vic-kew-150520404","priceLabel":"$2.8M–$3.0M","priceMid":2900000,"units":4,"rentAnnual":95700,"rentBasis":"confirmed","type":"Postwar/Mid-Century","notes":"\"Domville Court\", 4 large 2-bed Mid-Century units; listing states potential market rental directly (1 unit vacant)"},
+{"city":"Sydney","suburb":"Bondi","addr":"21 Martins Avenue","link":"https://www.realestate.com.au/property-unitblock-nsw-bondi-151467500","priceLabel":"$5.5M","priceMid":5500000,"units":4,"rentAnnual":176800,"rentBasis":"estimated","type":"Interwar/Art Deco","notes":"4x 2-bed Art Deco units, renovated, overlooks Thomas Hogan Reserve"},
+{"city":"Sydney","suburb":"North Bondi","addr":"1-4/7 Frederick Street","link":"https://www.realestate.com.au/property-unitblock-nsw-north+bondi-151813520","priceLabel":"$5.75M","priceMid":5750000,"units":4,"rentAnnual":183040,"rentBasis":"estimated","type":"Interwar/Art Deco","notes":""},
+{"city":"Sydney","suburb":"Dee Why","addr":"595 Pittwater Road","link":"https://www.realestate.com.au/property-unitblock-nsw-dee+why-152369940","priceLabel":"$2.65M guide","priceMid":2650000,"units":3,"rentAnnual":111800,"rentBasis":"estimated","type":"Postwar/Mid-Century","notes":"2x 3-bed + 1x 2-bed, all currently tenanted"},
+{"city":"Sydney","suburb":"North Manly","addr":"434 Pittwater Road","link":"https://www.realestate.com.au/property-unitblock-nsw-north+manly-149466792","priceLabel":"$6.99M guide (reduced)","priceMid":6990000,"units":15,"rentAnnual":372360,"rentBasis":"confirmed","type":"Newer build (non-target)","notes":"Purpose-built 2017 boarding house, 15 studios, confirmed 100% occupancy, listing states 5% yield"},
+{"city":"Sydney","suburb":"Marrickville","addr":"1-6/202 Addison Road","link":"https://www.realestate.com.au/property-unitblock-nsw-marrickville-150570280","priceLabel":"$4.595M","priceMid":4595000,"units":6,"rentAnnual":180960,"rentBasis":"estimated","type":"Victorian terrace era","notes":""},
+{"city":"Sydney","suburb":"Hurlstone Park","addr":"88 Canterbury Road","link":"https://www.realestate.com.au/property-unitblock-nsw-hurlstone+park-151647364","priceLabel":"$1.9M","priceMid":1900000,"units":2,"rentAnnual":62400,"rentBasis":"estimated","type":"Victorian terrace era","notes":"Freestanding full-brick duplex, one self-contained 2-bed unit per level, held 50+ years"},
+{"city":"Sydney","suburb":"Bondi","addr":"1-4/10 Penkivil Street","link":"https://www.realestate.com.au/property-unitblock-nsw-bondi-152412508","priceLabel":"Auction — no guide","priceMid":null,"units":4,"rentAnnual":null,"rentBasis":null,"type":"Interwar/Art Deco","notes":"Auction 22 Oct"},
+{"city":"Sydney","suburb":"Bronte","addr":"459 Bronte Road","link":"https://www.realestate.com.au/property-unitblock-nsw-bronte-150859892","priceLabel":"POA","priceMid":null,"units":null,"rentAnnual":null,"rentBasis":null,"type":"Interwar/Art Deco","notes":""},
+{"city":"Sydney","suburb":"Coogee","addr":"258 Coogee Bay Road","link":"https://www.realestate.com.au/property-unitblock-nsw-coogee-152424744","priceLabel":"Auction — no guide","priceMid":null,"units":null,"rentAnnual":null,"rentBasis":null,"type":"Interwar/Art Deco","notes":"Auction 21 Oct"},
+{"city":"Sydney","suburb":"Coogee","addr":"40-42 Coogee Bay Road","link":"https://www.realestate.com.au/property-unitblock-nsw-coogee-139801555","priceLabel":"POA","priceMid":null,"units":20,"rentAnnual":null,"rentBasis":null,"type":"Interwar/Art Deco","notes":""},
+{"city":"Sydney","suburb":"Bellevue Hill","addr":"70 Birriga Road","link":"https://www.realestate.com.au/property-unitblock-nsw-bellevue+hill-151178612","priceLabel":"POA","priceMid":null,"units":null,"rentAnnual":null,"rentBasis":null,"type":"Interwar/Art Deco","notes":""},
+{"city":"Sydney","suburb":"Bellevue Hill","addr":"72 Birriga Road","link":"https://www.realestate.com.au/property-unitblock-nsw-bellevue+hill-151016868","priceLabel":"POA","priceMid":null,"units":null,"rentAnnual":null,"rentBasis":null,"type":"Interwar/Art Deco","notes":""},
+{"city":"Sydney","suburb":"Waverley","addr":"25 MacPherson Street","link":"https://www.realestate.com.au/property-unitblock-nsw-waverley-151409284","priceLabel":"POA","priceMid":null,"units":null,"rentAnnual":null,"rentBasis":null,"type":"Interwar/Art Deco","notes":""},
+{"city":"Sydney","suburb":"Rose Bay","addr":"50-54 Chaleyer Street","link":"https://www.realestate.com.au/property-unitblock-nsw-rose+bay-151042960","priceLabel":"POA","priceMid":null,"units":null,"rentAnnual":null,"rentBasis":null,"type":"Interwar/Art Deco","notes":""},
+{"city":"Sydney","suburb":"Double Bay","addr":"67 Ocean Avenue","link":"https://www.realestate.com.au/property-unitblock-nsw-double+bay-150431112","priceLabel":"POA","priceMid":null,"units":null,"rentAnnual":null,"rentBasis":null,"type":"Interwar/Art Deco","notes":""},
+{"city":"Sydney","suburb":"Randwick","addr":"119-123 Belmore Road","link":"https://www.realestate.com.au/property-unitblock-nsw-randwick-150764240","priceLabel":"POA","priceMid":null,"units":null,"rentAnnual":null,"rentBasis":null,"type":"Postwar/Mid-Century","notes":""},
+{"city":"Sydney","suburb":"Kensington","addr":"1-9/9 Salisbury Road","link":"https://www.realestate.com.au/property-unitblock-nsw-kensington-152079984","priceLabel":"POA","priceMid":null,"units":9,"rentAnnual":null,"rentBasis":null,"type":"Postwar/Mid-Century","notes":""},
+{"city":"Sydney","suburb":"Neutral Bay","addr":"1 Hayes Street","link":"https://www.realestate.com.au/property-unitblock-nsw-neutral+bay-151307264","priceLabel":"POA","priceMid":null,"units":null,"rentAnnual":null,"rentBasis":null,"type":"Postwar/Mid-Century","notes":""},
+{"city":"Sydney","suburb":"McMahons Point","addr":"23-25 East Crescent Street","link":"https://www.realestate.com.au/property-unitblock-nsw-mcmahons+point-150747036","priceLabel":"POA","priceMid":null,"units":null,"rentAnnual":null,"rentBasis":null,"type":"Postwar/Mid-Century","notes":""},
+{"city":"Sydney","suburb":"Mascot","addr":"Address available on request","link":"https://www.realestate.com.au/property-unitblock-nsw-mascot-151173012","priceLabel":"POA","priceMid":null,"units":null,"rentAnnual":null,"rentBasis":null,"type":"Postwar/Mid-Century","notes":""},
+{"city":"Sydney","suburb":"Paddington","addr":"47 Bent Street","link":"https://www.realestate.com.au/property-unitblock-nsw-paddington-152157152","priceLabel":"POA","priceMid":null,"units":null,"rentAnnual":null,"rentBasis":null,"type":"Victorian terrace era","notes":""},
+{"city":"Sydney","suburb":"Marrickville","addr":"38-40 Renwick Street","link":"https://www.realestate.com.au/property-unitblock-nsw-marrickville-151022700","priceLabel":"POA","priceMid":null,"units":null,"rentAnnual":null,"rentBasis":null,"type":"Victorian terrace era","notes":""},
+{"city":"Sydney","suburb":"Petersham","addr":"504-512 Parramatta Road","link":"https://www.realestate.com.au/property-unitblock-nsw-petersham-151090660","priceLabel":"POA","priceMid":null,"units":null,"rentAnnual":null,"rentBasis":null,"type":"Victorian terrace era","notes":""},
+{"city":"Sydney","suburb":"Burwood","addr":"129 Liverpool Road","link":"https://www.realestate.com.au/property-unitblock-nsw-burwood-147823508","priceLabel":"POA","priceMid":null,"units":null,"rentAnnual":null,"rentBasis":null,"type":"Victorian terrace era","notes":""},
+{"city":"Sydney","suburb":"Burwood","addr":"87 Liverpool Road","link":"https://www.realestate.com.au/property-unitblock-nsw-burwood-149070380","priceLabel":"POA","priceMid":null,"units":null,"rentAnnual":null,"rentBasis":null,"type":"Victorian terrace era","notes":""}
+];
+
+function escapeHtml(s){
+  return String(s).replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+}
+
+const DATA = ROWS.map(r => {
+  const costPerUnit = (r.priceMid && r.units) ? Math.round(r.priceMid / r.units) : null;
+  const rentPerUnitWk = (r.rentAnnual && r.units) ? Math.round(r.rentAnnual / r.units / 52) : null;
+  const yieldPct = (r.rentAnnual && r.priceMid) ? Math.round((r.rentAnnual / r.priceMid) * 10000) / 100 : null;
+  return { ...r, costPerUnit, rentPerUnitWk, yieldPct };
+});
+
+document.getElementById('statCount').textContent = DATA.length;
+document.getElementById('statPriced').textContent = DATA.filter(d => d.priceMid).length;
+document.getElementById('countTotal').textContent = DATA.length;
+
+const citySelect = document.getElementById('citySelect');
+const cityCounts = {};
+DATA.forEach(d => { cityCounts[d.city] = (cityCounts[d.city]||0)+1; });
+citySelect.innerHTML = '<option value="">All cities (' + DATA.length + ')</option>' +
+  Object.keys(cityCounts).sort().map(c => `<option value="${escapeHtml(c)}">${escapeHtml(c)} (${cityCounts[c]})</option>`).join('');
+
+const typeSelect = document.getElementById('typeSelect');
+const typeCounts = {};
+DATA.forEach(d => { typeCounts[d.type] = (typeCounts[d.type]||0)+1; });
+typeSelect.innerHTML = '<option value="">All types (' + DATA.length + ')</option>' +
+  Object.keys(typeCounts).sort().map(t => `<option value="${escapeHtml(t)}">${escapeHtml(t)} (${typeCounts[t]})</option>`).join('');
+
+const els = {
+  city: citySelect, type: typeSelect, suburb: document.getElementById('suburbSearch'),
+  sort: document.getElementById('sortSelect'), pricedOnly: document.getElementById('pricedOnly'),
+  tbody: document.getElementById('tbody'), countNow: document.getElementById('countNow'),
+};
+
+const SORTERS = {
+  'yield-desc': (a,b) => (b.yieldPct ?? -1) - (a.yieldPct ?? -1),
+  'cost-asc': (a,b) => (a.costPerUnit ?? 9e15) - (b.costPerUnit ?? 9e15),
+  'cost-desc': (a,b) => (b.costPerUnit ?? -1) - (a.costPerUnit ?? -1),
+  'price-asc': (a,b) => (a.priceMid ?? 9e15) - (b.priceMid ?? 9e15),
+  'price-desc': (a,b) => (b.priceMid ?? -1) - (a.priceMid ?? -1),
+  'units-desc': (a,b) => (b.units ?? -1) - (a.units ?? -1),
+  'rent-desc': (a,b) => (b.rentPerUnitWk ?? -1) - (a.rentPerUnitWk ?? -1),
+  'suburb-asc': (a,b) => a.suburb.localeCompare(b.suburb) || a.addr.localeCompare(b.addr),
+};
+
+const HEADER_SORT_MAP = { 'suburb-asc':'suburb-asc', 'price-asc':'price-asc', 'units-desc':'units-desc', 'cost-asc':'cost-asc', 'rent-desc':'rent-desc', 'yield-desc':'yield-desc' };
+
+function fmtMoney(n){ return n ? '$' + n.toLocaleString() : ''; }
+
+function render(){
+  const cityVal = els.city.value;
+  const typeVal = els.type.value;
+  const q = els.suburb.value.trim().toLowerCase();
+  const pricedOnly = els.pricedOnly.checked;
+
+  let filtered = DATA.filter(d => {
+    if (cityVal && d.city !== cityVal) return false;
+    if (typeVal && d.type !== typeVal) return false;
+    if (q && !(d.suburb.toLowerCase().includes(q) || d.addr.toLowerCase().includes(q))) return false;
+    if (pricedOnly && !d.priceMid) return false;
+    return true;
+  });
+
+  filtered.sort(SORTERS[els.sort.value] || SORTERS['yield-desc']);
+  els.countNow.textContent = filtered.length.toLocaleString();
+
+  if (filtered.length === 0){
+    els.tbody.innerHTML = '<tr class="empty-row"><td colspan="9">No listings match these filters.</td></tr>';
+    return;
+  }
+
+  els.tbody.innerHTML = filtered.map(d => {
+    const cityClass = d.city === 'Melbourne' ? 'city-melbourne' : 'city-sydney';
+    const priceCell = d.priceMid
+      ? `<span class="price">${escapeHtml(d.priceLabel)}</span>`
+      : `<span class="poa">${escapeHtml(d.priceLabel || 'POA')}</span>`;
+    const unitsCell = d.units ? d.units : '<span class="poa">&ndash;</span>';
+    const costCell = d.costPerUnit ? fmtMoney(d.costPerUnit) : '<span class="poa">&ndash;</span>';
+    const rentCell = d.rentPerUnitWk
+      ? (d.rentBasis === 'confirmed' ? `<span class="confirmed">$${d.rentPerUnitWk}</span>` : `~$${d.rentPerUnitWk}`)
+      : '<span class="poa">&ndash;</span>';
+    const yieldCell = d.yieldPct
+      ? (d.rentBasis === 'confirmed' ? `<span class="confirmed">${d.yieldPct.toFixed(2)}%</span>` : `~${d.yieldPct.toFixed(2)}%`)
+      : '<span class="poa">&ndash;</span>';
+    return `<tr>
+      <td><span class="city-badge ${cityClass}">${escapeHtml(d.city)}</span><br><span class="addr">${escapeHtml(d.addr)}</span><br><span class="typetag">${escapeHtml(d.suburb)}</span></td>
+      <td class="typetag">${escapeHtml(d.type)}</td>
+      <td class="num">${priceCell}</td>
+      <td class="num">${unitsCell}</td>
+      <td class="num">${costCell}</td>
+      <td class="num">${rentCell}</td>
+      <td class="num">${yieldCell}</td>
+      <td><span class="notes" title="${escapeHtml(d.notes||'')}">${escapeHtml(d.notes||'')}</span></td>
+      <td><a class="viewlink" href="${escapeHtml(d.link)}" target="_blank" rel="noopener">View &rarr;</a></td>
+    </tr>`;
+  }).join('');
+}
+
+[els.city, els.type, els.sort, els.pricedOnly].forEach(el => el.addEventListener('change', render));
+let debounceTimer;
+els.suburb.addEventListener('input', () => { clearTimeout(debounceTimer); debounceTimer = setTimeout(render, 120); });
+
+document.getElementById('resetBtn').addEventListener('click', () => {
+  els.city.value=''; els.type.value=''; els.suburb.value=''; els.sort.value='yield-desc'; els.pricedOnly.checked=false;
+  render();
+});
+
+document.querySelectorAll('thead th[data-sort]').forEach(th => {
+  th.addEventListener('click', () => {
+    const key = th.getAttribute('data-sort');
+    const target = HEADER_SORT_MAP[key];
+    if (!target) return;
+    if (els.sort.value === target) {
+      if (target.endsWith('-asc')) els.sort.value = target.replace('-asc','-desc');
+      else if (target.endsWith('-desc')) els.sort.value = target.replace('-desc','-asc');
+    } else { els.sort.value = target; }
+    render();
+  });
+});
+
+render();
+</script>
+</body>
+</html>
