@@ -36,6 +36,15 @@ The search-result card for each listing shows three numbers before the land size
 - **One Balaclava listing (3 & 3A Albion Street) is a rooming-house-style property**, not self-contained units (42 beds across mixed self-contained and shared-facility configurations) — unit count and cost-per-unit are left blank rather than forced.
 - **St Kilda's 96 Grey Street is "Four Individually Titled Homes"** (apartments + a 7-bed house + a boarding house) rather than a simple flats block — kept, with its own listing-stated 10% gross yield, but flagged as non-standard.
 
+## Cross-check against Domain.com.au and realcommercial.com.au (2 October 2026)
+
+At the user's request, the search was re-attempted on two other sites to see whether realestate.com.au was missing any listings:
+
+- **realcommercial.com.au** is a dead end for this purpose — it's a purely commercial-property site (warehouse/industrial, retail, offices, development land, hotels, medical, farming) with no residential "block of units" category. A keyword search for "block of units" gets tokenized into separate OR terms and returns hundreds of irrelevant industrial-unit results.
+- **Domain.com.au** has no dedicated "Block of Units" property-type filter either (just House, Apartment, Townhouse, Land, Retirement), but a free-text keyword search ("block of units") combined with a suburb location does surface listings Domain itself tags **"Block of units"**. Spot-checked against 3 suburbs already in this comparison — St Kilda, Balaclava, Essendon — and every block-of-units listing Domain returned was an **exact address match** to one already on this page (1-4/63 Barkly St, 1,2,3&4/96 Grey St, 3 & 3A Albion St, 62 McPherson St), confirming agents list the same properties on both portals rather than one site holding exclusive stock.
+- The only genuinely new results were outside this comparison's suburb list, surfaced via Domain's "search nearby suburbs" default (e.g. a Brunswick West block, $5.5M–$5.9M, 18 beds; a Darling Point block, POA, 17 beds) — not chased further, since the user's call was to stop at the confirmation rather than expand scope.
+- **Conclusion**: no evidence realestate.com.au is under-representing whole-block stock in the suburbs already covered here; the single-source methodology stands.
+
 ## Rent & yield methodology
 
 - Where a listing **states current or potential rental income directly** (6 of 37 — flagged with a ✓ on the page), that figure is used as-is.
