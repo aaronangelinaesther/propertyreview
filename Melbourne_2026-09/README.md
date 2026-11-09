@@ -4,7 +4,7 @@ A desk-based screening comparison of **older-build units and Victorian terraces 
 
 Unlike the UK auction reviews in this repo, this isn't an auction catalogue: these are ordinary private-treaty and auction listings on the open market, gathered by browsing realestate.com.au suburb by suburb rather than working through a single seller's catalogue.
 
-**Last updated:** 29 September 2026.
+**Last updated:** 7 October 2026 (sale-status rescan in progress — see below).
 
 ## The comparison page
 
@@ -34,6 +34,23 @@ All 58 original listings were individually re-checked against their live realest
 **Notable price movements on still-active listings:** Hawthorn's 18/175 Power Street dropped from a $780k–$840k range to a flat $760,000 ask; Carlton's 120 Cardigan Street cut from $1,950,000 to $1,899,000; Balaclava's 10/2B Hawsleigh Avenue cut from $549,000 to $530,000; a few others moved from a price range to a single "asking" figure within the same band.
 
 **Ivanhoe is now down to a single active listing** (2/16 Elphin Street) — both other Ivanhoe properties in the original 3-listing set sold within the refresh window, the highest sell-through rate of any suburb covered.
+
+## ⚠ Sale-status rescan — in progress, started 7 October 2026
+
+A second rescan, prompted by the user asking to "rescan realestate.com.au to see if there are any updates or removals." This pass covers the **full 104-listing dataset** (not just the original 58) and was still in progress when last saved — **only the first ~35 listings (St Kilda through Fitzroy, alphabetically by suburb as listed on the page) have been re-checked so far.** The remaining suburbs (Northcote onward) have not yet been rescanned this round.
+
+Findings so far:
+
+| Address | Change |
+|---|---|
+| St Kilda, 9/43 Dalgety Street | Under offer → **Sold**, $625,000, 22 Sep 2026 |
+| Balaclava, 4/38-40A Brighton Road | Under offer → **Sold**, $600,000, 02 Oct 2026 |
+| Hawthorn, 203/25 Lynch Street | Under offer → **Sold** — but the listing page shows a sold date of 22 Jun 2026, which predates this whole dataset (first pulled 18–21 Sep 2026). Most likely a stale/prior-sale record resurfacing on the same URL rather than this cycle's under-offer deal completing. Treated as off-market either way; marked with a `*` on the page. |
+| Carlton, 101 Princes Street | Active → **Under offer** (new) |
+
+Everything else checked in this first batch (30 listings across St Kilda, Elwood, Balaclava, Caulfield, Hawthorn, and most of Carlton/Fitzroy) came back active with prices unchanged from the last pull.
+
+**Still to do**: rescan Northcote, Essendon, Preston, Coburg, Ivanhoe, Albert Park, and all 9 newer suburbs (Elsternwick, Windsor, Prahran, Malvern East, Camberwell, Moonee Ponds, Collingwood, North Melbourne, Richmond) — none of those have been checked since their original pull. The companion `UnitBlocks_2026-09` dataset (37 listings) is also pending its first rescan.
 
 ## New listings added — 13 existing suburbs re-searched, 29 September 2026
 
