@@ -11,7 +11,38 @@ Updated 3 December 2026. Scope: **older (1960s–80s), small, low-rise** units �
 - Larger floor area per dollar than new studios (often 40–55 m² for a 1-bed), which also helps lender acceptance.
 - Trade-offs: ageing roofs, plumbing, electrical and concrete cancer/rising damp; sinking funds are often thin, so **special levies** are the main risk. Read 3 years of OC minutes.
 
-## Where this stock is (Melbourne)
+## Market conditions (3 Dec 2026) — the news is true
+
+Source: [ABC, 1 Dec 2026, quoting Cotality's November index](https://www.abc.net.au/news/2026-12-01/house-prices-fall-biggest-slide-in-40-years/107436194).
+
+- **National:** -1.7% in November, **-8.5% from the April peak**, the largest downturn in records back to the mid-1980s. Cotality expects another **5–9%** fall; Capital Economics expects ~20% peak-to-trough.
+- **Melbourne:** houses -0.9% Nov, -2.4% quarter, -8.6% year; ~9% below five years ago. Units (latest verified, October): -0.3% month, **-4.8% year**. PropTrack's index is milder (-0.5% Nov, -5.6% from March peak).
+- **Activity:** Melbourne sales **-31%** year on year; a Melbourne auctioneer says Victorian volumes are down 40–50%.
+- **Drivers:** rate rises (fifth RBA hike; another possible in February), cost of living, federal investor-policy change. Cotality sees no recovery until rates are cut, likely well into 2027. Risk of forced sales if unemployment rises.
+- **Implication for a buy-to-let:** negotiating power is with buyers, but expect further capital loss in the short term and tighter lending. Rental market is reported tight (not verified).
+
+## Verified live listings — Homely, 3 Dec 2026
+
+Listing pages opened and read. Floor area, build year, owners-corporation fees and certificates **not** disclosed on any listing — still to obtain.
+
+| Listing | Price | Details | Fits your brief? |
+|---|---|---|---|
+| [7/58-59 Douglas St, Noble Park](https://www.homely.com.au/homes/7-58-59-douglas-street-noble-park-vic-3174/12946454) | $105k | 1 bed, no car; **furnished student accommodation**, leased ~$255/wk to 27 Jan 2027 (~12.6% gross) | **No** — student accommodation complex |
+| [14/58-59 Douglas St, Noble Park](https://www.homely.com.au/homes/14-58-59-douglas-street-noble-park-vic-3174/13677336) | $100–109k | Ground floor, same complex, same $255/wk; "motivated seller, urgent sale"; inspect Sat 5 Dec 12:00 | **No** — same |
+| [201/51 Gordon St, Footscray](https://www.homely.com.au/homes/201-51-gordon-street-footscray-vic-3011/13479642) | $140k | Studio, no car; "modern student accommodation-style building"; rent $1,200/mo (~10.3% gross) | **No** — modern student-style building |
+| [6/1193 Heatherton Rd, Noble Park](https://www.homely.com.au/homes/6-1193-heatherton-road-noble-park-vic-3174/13745211) | $250–265k | 1 bed, first floor, carport, ensuite, near station; listed 7 days | **Possibly** — small block feel; confirm age/OC |
+| [6/1 Edney Ct, Noble Park](https://www.homely.com.au/homes/6-1-edney-court-noble-park-vic-3174/13759107) | $265–285k | 1 bed, ~44 m², allocated parking, shared community space and laundry; inspect Sat 5 Dec 10:30 | **Possibly** — shared facilities suggest a larger complex; check OC fees |
+| [16/436 Geelong Rd, West Footscray](https://www.homely.com.au/homes/16-436-geelong-road-west-footscray-vic-3012/13756932) | $250–275k | 1 bed, renovated, car space, balcony, near stations; **auction Sat 12 Dec 9:30**; inspect Thu 3 Dec 5:15pm, Sat 5 Dec 1:00pm | **Possibly** — renovated, but check block age and OC |
+
+Also seen on the search pages (not opened): Frankston 8/14 and 10/14 Sandpiper Place ($119k / $115k, both **under offer**); Ascot Vale 7/133 Epsom Rd ($290–319k, 1 bed); Dandenong 10/40 Hemmings St ($330–360k, 2 bed, over budget). **Sunshine has no units under $300k listed** (Braybrook 103/251 Ballarat Rd is $315–325k).
+
+**Findings:**
+- The three cheapest listings (~$100–140k) are **student-accommodation complexes**, which your brief excludes: they are investment-only stock with weak resale and typically heavy shared-facility costs.
+- Only three listings are conventional 1-beds with a car space (all $250–285k). None has disclosed build year, size (except Edney Ct, ~44 m²) or OC fees.
+- At ~$250–285k and ~$300–340/wk rent (my estimate) gross yield is ~6–7%, lower than the student listings.
+- Your AU$200k budget currently buys **no** conventional older unit in these four suburbs.
+
+## Where this stock is (Melbourne) — earlier research, mostly dated
 
 Realistic budgets differ by area. Price evidence is mostly old or undated — treat as direction only.
 
